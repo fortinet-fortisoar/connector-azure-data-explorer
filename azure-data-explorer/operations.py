@@ -220,6 +220,19 @@ def get_table_details(config, params, connector_info):
     return run_management_command(config, params, connector_info)
 
 
+def get_table_statistics(config, params, connector_info):
+    """
+    Retrieves statistics of a specific table, such as the total number of rows,
+    extents, and data size (hot cache vs total), using the .show table details
+    control command. Note that the statistics values may be up to 15 minutes old,
+    as they are taken from a cached summary of the table's extents.
+    """
+    table_name = params.get('table')
+    params = dict(params)
+    params['query'] = ".show table {0} details".format(table_name)
+    return run_management_command(config, params, connector_info)
+
+
 def get_table_data(config, params, connector_info):
     """
     Retrieves rows from a table using a KQL query with optional filtering, ordering,
@@ -280,6 +293,139 @@ def ingest_inline_data(config, params, connector_info):
             "message": "Successfully ingested data into the table {0}".format(table_name)}
 
 
+def build_table_schema(schema):
+    """
+    Parses and normalizes a comma-separated ColumnName:ColumnType schema string
+    into the Kusto column definition list expected by .create table.
+
+    Common non-Kusto type aliases (SQL style) are mapped to their Kusto
+    equivalents so that entries such as "integer" or "bigint" work as expected
+    instead of failing with a Kusto syntax error.
+    """
+    type_aliases = {
+        # integer aliases
+        'integer': 'int', 'int': 'int', 'int32': 'int', 'int4': 'int',
+        'bigint': 'long', 'int64': 'long', 'long': 'long', 'int8': 'long',
+        'smallint': 'int16', 'int16': 'int16', 'smallinteger': 'int16',
+        'tinyint': 'int16',
+        # real / decimal aliases
+        'float': 'real', 'real': 'real', 'float4': 'real',
+        'double': 'real', 'float64': 'real', 'decimal': 'decimal',
+        'numeric': 'decimal',
+        # boolean alias
+        'boolean': 'bool', 'bool': 'bool',
+        # string aliases
+        'string': 'string', 'varchar': 'string', 'text': 'string',
+        'char': 'string',
+        # date / time aliases
+        'datetime': 'datetime', 'date': 'datetime', 'timestamp': 'datetime',
+        'timespan': 'timespan', 'time': 'timespan',
+        # complex types
+        'guid': 'guid', 'uniqueidentifier': 'guid', 'uuid': 'guid',
+        'dynamic': 'dynamic', 'json': 'dynamic'
+    }
+    columns = []
+    for column in schema.split(','):
+        column = column.strip()
+        if not column:
+            continue
+        if ':' not in column:
+            raise ConnectorError(
+                "Invalid column definition '{0}'. Each column must be specified as "
+                "ColumnName:ColumnType, e.g. Name:string".format(column))
+        name, column_type = column.rsplit(':', 1)
+        name = name.strip()
+        column_type = column_type.strip().lower()
+        if not name:
+            raise ConnectorError(
+                "Column name missing in the schema '{0}'. Each column must be specified as "
+                "ColumnName:ColumnType, e.g. Name:string".format(schema))
+        if not column_type:
+            raise ConnectorError(
+                "Column data type missing for column '{0}'. Each column must be specified "
+                "as ColumnName:ColumnType, e.g. Name:string".format(name))
+        normalized = type_aliases.get(column_type)
+        if not normalized:
+            raise ConnectorError(
+                "Unsupported column data type '{0}' for column '{1}'. See the Kusto scalar "
+                "data types documentation for the supported types, e.g. string, long, int, "
+                "int16, real, decimal, bool, datetime, timespan, guid, dynamic.".format(
+                    column_type, name))
+        columns.append("{0}:{1}".format(name, normalized))
+    if not columns:
+        raise ConnectorError("Table schema is required. Specify it as a comma-separated list "
+                             "of ColumnName:ColumnType pairs, e.g. Name:string, Age:int")
+    return ", ".join(columns)
+
+
+def create_table(config, params, connector_info):
+    """
+    Creates a new empty table in the database using the .create table control
+    command. The table schema is specified as a comma-separated list of
+    ColumnName:ColumnType pairs. Common non-Kusto type aliases (SQL style),
+    such as integer, bigint, or boolean, are automatically mapped to their
+    Kusto equivalents. Note that if a table with the same name already exists,
+    the command succeeds without changing the existing table.
+    """
+    table_name = params.get('table')
+    schema = build_table_schema(params.get('schema') or '')
+    query = ".create table {0} ({1})".format(table_name, schema)
+    properties = []
+    if params.get('folder'):
+        properties.append("folder='{0}'".format(params.get('folder')))
+    if params.get('docstring'):
+        properties.append("docstring='{0}'".format(params.get('docstring')))
+    if properties:
+        query = "{0} with ({1})".format(query, ", ".join(properties))
+    payload = {
+        'db': params.get('database'),
+        'csl': query
+    }
+    response = kusto_request("POST", MANAGEMENT_ENDPOINT, connector_info, config, json_body=payload)
+    return {"data": convert_query_response(response),
+            "message": "Successfully created the table {0}".format(table_name)}
+
+
+def update_table_data(config, params, connector_info):
+    """
+    Updates existing records in a table using the .update table control command.
+    The command atomically deletes the records matching the delete predicate and
+    appends the records returned by the append query.
+
+    The user provides the delete predicate (a KQL query starting with the table
+    name, e.g. MyTable | where Id == 3) and the append query that returns the
+    updated records (e.g. MyTable | where Id == 3 | extend Color = 'Orange').
+    The command is built by binding both to let identifiers, as required by the
+    .update table syntax.
+
+    This command requires Table Admin permission, is unrecoverable, and can
+    delete up to 5 million records in a single command. Microsoft recommends
+    running with whatif=true first to validate the predicates, which is exposed
+    here as the What If parameter.
+    """
+    table_name = params.get('table')
+    delete_predicate = (params.get('delete_predicate') or '').strip()
+    append_query = (params.get('append_query') or '').strip()
+    whatif = params.get('whatif')
+    # the with(...) properties clause must appear before the <| pipe
+    query = ".update table {0} delete D append A{1} <| let D = {2}; let A = {3};"
+    query = query.format(table_name,
+                         " with (whatif=true)" if whatif else "",
+                         delete_predicate, append_query)
+    payload = {
+        'db': params.get('database'),
+        'csl': query
+    }
+    response = kusto_request("POST", MANAGEMENT_ENDPOINT, connector_info, config, json_body=payload)
+    if whatif:
+        message = "Preview of the records that would be deleted or appended in the table {0}. " \
+                  "No records were modified.".format(table_name)
+    else:
+        message = "Successfully updated records in the table {0}".format(table_name)
+    return {"data": convert_query_response(response),
+            "message": message}
+
+
 def delete_table_data(config, params, connector_info):
     """
     Deletes records from a table that match the specified KQL where-clause predicate
@@ -336,7 +482,10 @@ operations = {
     'get_database_list': get_database_list,
     'get_table_list': get_table_list,
     'get_table_details': get_table_details,
+    'get_table_statistics': get_table_statistics,
     'get_table_data': get_table_data,
+    'create_table': create_table,
+    'update_table_data': update_table_data,
     'ingest_inline_data': ingest_inline_data,
     'delete_table_data': delete_table_data,
     'delete_table': delete_table

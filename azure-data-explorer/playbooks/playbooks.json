@@ -578,6 +578,225 @@
               "targetStep": "/api/3/workflow_steps/2a22ccdc-a755-4882-84bc-323c76971935"
             }
           ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "444af1b7-7ec6-49fc-aee9-0d7746b7937e",
+          "collection": "/api/3/workflow_collections/a3da64a2-7d22-4dab-8f72-6c86913f2bbf",
+          "steps": [
+            {
+              "uuid": "d20b9e3d-05bb-4cc3-9578-60aa54d24edd",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "3563de64-1d48-4d1a-87e0-6c4e6120eb5b",
+              "@type": "WorkflowStep",
+              "name": "Get Table Statistics",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Azure Data Explorer",
+                "config": "",
+                "params": {
+                  "table": "",
+                  "database": ""
+                },
+                "version": "1.0.0",
+                "connector": "azure-data-explorer",
+                "operation": "get_table_statistics",
+                "operationTitle": "Get Table Statistics"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Retrieves statistics of a specific table in the specified database on the Azure Data Explorer cluster, such as the total number of rows, extents, and data size, including the hot cache statistics. Note that the statistics values may be up to 15 minutes old, as they are taken from a cached summary of the table's extents.",
+          "name": "Get Table Statistics",
+          "tag": "#Azure Data Explorer",
+          "recordTags": [
+            "Azure",
+            "azure-data-explorer"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/d20b9e3d-05bb-4cc3-9578-60aa54d24edd",
+          "routes": [
+            {
+              "uuid": "b4f8b16f-53ae-40f7-8c60-24af9c2a3e90",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Get Table Statistics",
+              "sourceStep": "/api/3/workflow_steps/d20b9e3d-05bb-4cc3-9578-60aa54d24edd",
+              "targetStep": "/api/3/workflow_steps/3563de64-1d48-4d1a-87e0-6c4e6120eb5b"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "5aa2a94a-bb17-4f98-8774-e45fcaef860d",
+          "collection": "/api/3/workflow_collections/a3da64a2-7d22-4dab-8f72-6c86913f2bbf",
+          "steps": [
+            {
+              "uuid": "0fbab57e-466e-4116-9aa6-f2e4ae1f2273",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "311c719a-2e2f-493e-ae2f-8eaedb99ee47",
+              "@type": "WorkflowStep",
+              "name": "Create Table",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Azure Data Explorer",
+                "config": "",
+                "params": {
+                  "table": "",
+                  "schema": "",
+                  "folder": "",
+                  "docstring": "",
+                  "database": ""
+                },
+                "version": "1.0.0",
+                "connector": "azure-data-explorer",
+                "operation": "create_table",
+                "operationTitle": "Create Table"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Creates a new empty table in the specified database on the Azure Data Explorer cluster using the .create table control command. The table schema is specified as a comma-separated list of ColumnName:ColumnType pairs. If a table with the same name already exists in the database, this operation succeeds without changing the existing table. Requires Database User permission.",
+          "name": "Create Table",
+          "tag": "#Azure Data Explorer",
+          "recordTags": [
+            "Azure",
+            "azure-data-explorer"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/0fbab57e-466e-4116-9aa6-f2e4ae1f2273",
+          "routes": [
+            {
+              "uuid": "52c3e0ba-7fa4-44e2-9ee3-cf6a95ffbc7e",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Create Table",
+              "sourceStep": "/api/3/workflow_steps/0fbab57e-466e-4116-9aa6-f2e4ae1f2273",
+              "targetStep": "/api/3/workflow_steps/311c719a-2e2f-493e-ae2f-8eaedb99ee47"
+            }
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "uuid": "f0d7a4e1-95b8-42f6-96fe-10b23a54a5d7",
+          "collection": "/api/3/workflow_collections/a3da64a2-7d22-4dab-8f72-6c86913f2bbf",
+          "steps": [
+            {
+              "uuid": "c48f3b98-25aa-4215-b7b2-0d9b95f3eeb8",
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "left": "20",
+              "top": "20",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62"
+            },
+            {
+              "uuid": "e91a66c9-8259-42c3-8d42-d5f4f2ee17df",
+              "@type": "WorkflowStep",
+              "name": "Update Table Data",
+              "description": null,
+              "status": null,
+              "arguments": {
+                "name": "Azure Data Explorer",
+                "config": "",
+                "params": {
+                  "table": "",
+                  "delete_predicate": "",
+                  "append_query": "",
+                  "whatif": false,
+                  "database": ""
+                },
+                "version": "1.0.0",
+                "connector": "azure-data-explorer",
+                "operation": "update_table_data",
+                "operationTitle": "Update Table Data"
+              },
+              "left": "188",
+              "top": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671"
+            }
+          ],
+          "triggerLimit": null,
+          "description": "Updates existing records in a specified table in the database using the .update table control command. This operation atomically deletes the records that match the specified delete predicate and appends the records returned by the specified append query, which typically selects the same records and modifies them using KQL operators such as extend or project. Requires Table Admin permission. This operation is unrecoverable and can delete up to 5 million records in a single command. It is recommended to first run this operation with the What If parameter selected to validate the predicates before actually updating the records.",
+          "name": "Update Table Data",
+          "tag": "#Azure Data Explorer",
+          "recordTags": [
+            "Azure",
+            "azure-data-explorer"
+          ],
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "parameters": [],
+          "synchronous": false,
+          "triggerStep": "/api/3/workflow_steps/c48f3b98-25aa-4215-b7b2-0d9b95f3eeb8",
+          "routes": [
+            {
+              "uuid": "a74a63da-d1e9-496e-84f8-3d9a92c5ac3d",
+              "@type": "WorkflowRoute",
+              "label": null,
+              "isExecuted": false,
+              "name": "Start-> Update Table Data",
+              "sourceStep": "/api/3/workflow_steps/c48f3b98-25aa-4215-b7b2-0d9b95f3eeb8",
+              "targetStep": "/api/3/workflow_steps/e91a66c9-8259-42c3-8d42-d5f4f2ee17df"
+            }
+          ]
         }
       ],
       "name": "Sample - Azure Data Explorer - 1.0.0",

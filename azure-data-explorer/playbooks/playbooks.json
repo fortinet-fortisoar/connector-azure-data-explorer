@@ -52,7 +52,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Runs a Kusto Query Language (KQL) query on the specified database on the Azure Data Explorer cluster and retrieves the results. For example, you can use this operation to view security logs for investigations and enrichment. If the specified query is a control command (starts with a dot '.'), such as .show tables, then it is automatically executed on the management endpoint.",
+          "description": "Runs a Kusto Query Language (KQL) query on the Azure Data Explorer cluster and retrieves the results based on the query and database that you have specified. For example, you can use this action to view security logs for investigations and enrichment. If the query is a management (control) command, that is, it starts with a dot (.), such as .show tables, the action runs it on the management endpoint automatically.",
           "name": "Run Query",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -120,7 +120,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Retrieves a list of all databases that are available on the Azure Data Explorer cluster based on the specified search criteria.",
+          "description": "Retrieves a list of all databases that are available on the Azure Data Explorer cluster.",
           "name": "Get Database List",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -190,7 +190,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Retrieves a list of all tables in the specified database on the Azure Data Explorer cluster based on the specified search criteria.",
+          "description": "Retrieves a list of all tables in a database on the Azure Data Explorer cluster based on the database name that you have specified.",
           "name": "Get Table List",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -261,7 +261,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Retrieves details, such as column names and data types, of a specific table in the specified database on the Azure Data Explorer cluster.",
+          "description": "Retrieves details, such as column names and data types, of a table in the Azure Data Explorer database based on the table name and database name that you have specified.",
           "name": "Get Table Details",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -339,7 +339,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Retrieves rows from a specified table in the database based on the specified time range, filter query, sort order, and the maximum number of records to retrieve. You can use this operation to view security logs for investigations and enrichment.",
+          "description": "Retrieves rows from a table in the Azure Data Explorer database based on the table name, time range, filter query, sort order, and other filter criteria that you have specified. For example, you can use this action to view security logs for investigations and enrichment.",
           "name": "Get Table Data",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -411,7 +411,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Writes (ingests) records into a specified table in the database using the .ingest inline control command. Specify the data to ingest in the CSV format. You can use this operation to update data or metrics back to the database.",
+          "description": "Ingests (writes) records into a table in the Azure Data Explorer database using the .ingest inline management command, based on the table name, CSV data, and database name that you have specified. For example, you can use this action to write data or metrics back to the database.",
           "name": "Ingest Inline Data",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -483,7 +483,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Deletes records from a specified table in the database that match the specified filter conditions using the .delete table records control command. This is a soft delete: the matching records are immediately hidden from queries and are physically removed when the affected extents are rebuilt during background compaction. Requires Table Admin permission on the database.",
+          "description": "Deletes records from a table in the Azure Data Explorer database using the .delete table records management command, based on the table name, filter conditions, and database name that you have specified. This is a soft delete: the matching records are hidden from queries immediately, and are physically removed when the affected extents are rebuilt during background compaction.",
           "name": "Delete Table Data",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -554,7 +554,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Deletes a specified table, along with its data, from the database using the .drop table control command.",
+          "description": "Deletes a table, along with its data, from the Azure Data Explorer database using the .drop table management command, based on the table name and database name that you have specified.",
           "name": "Delete Table",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -625,7 +625,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Retrieves statistics of a specific table in the specified database on the Azure Data Explorer cluster, such as the total number of rows, extents, and data size, including the hot cache statistics. Note that the statistics values may be up to 15 minutes old, as they are taken from a cached summary of the table's extents.",
+          "description": "Retrieves statistics, such as the total number of rows, extents, and data size, including hot cache statistics, of a table in the Azure Data Explorer database based on the table name and database name that you have specified. The statistics can be up to 15 minutes old, because they are taken from a cached summary of the table's extents.",
           "name": "Get Table Statistics",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -699,7 +699,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Creates a new empty table in the specified database on the Azure Data Explorer cluster using the .create table control command. The table schema is specified as a comma-separated list of ColumnName:ColumnType pairs. If a table with the same name already exists in the database, this operation succeeds without changing the existing table. Requires Database User permission.",
+          "description": "Creates an empty table in the Azure Data Explorer database using the .create table management command, based on the table name, table schema, and database name that you have specified. If a table with the same name already exists in the database, this action succeeds without changing the existing table.",
           "name": "Create Table",
           "tag": "#Azure Data Explorer",
           "recordTags": [
@@ -773,7 +773,7 @@
             }
           ],
           "triggerLimit": null,
-          "description": "Updates existing records in a specified table in the database using the .update table control command. This operation atomically deletes the records that match the specified delete predicate and appends the records returned by the specified append query, which typically selects the same records and modifies them using KQL operators such as extend or project. Requires Table Admin permission. This operation is unrecoverable and can delete up to 5 million records in a single command. It is recommended to first run this operation with the What If parameter selected to validate the predicates before actually updating the records.",
+          "description": "Updates records in a table in the Azure Data Explorer database using the .update table management command, based on the delete predicate and append query that you have specified. This action atomically deletes the records that match the delete predicate and appends the records that the append query returns.",
           "name": "Update Table Data",
           "tag": "#Azure Data Explorer",
           "recordTags": [

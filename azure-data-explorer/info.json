@@ -9,7 +9,7 @@
   "category": "Database",
   "icon_small_name": "small.png",
   "icon_large_name": "large.png",
-  "help_online": "",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.0.0/azure-data-explorer/100/azure-data-explorer-v1-0-0",
   "ingestion_supported": false,
   "configuration": {
     "fields": [
@@ -25,16 +25,16 @@
         ],
         "name": "auth_type",
         "value": "On behalf of User - Delegate Permission",
-        "description": "Select the authentication method to use to obtain tokens for accessing the Azure Data Explorer (Kusto) APIs. You can choose one of the following methods: - Without a User - Application Permission, or On Behalf of a User - Delegated Permission.",
-        "tooltip": "Select the authentication method to use to obtain tokens for accessing the Azure Data Explorer (Kusto) APIs. You can choose one of the following methods:\n- Without a User - Application Permission: To access the application APIs without a signed-in user.\n or - On Behalf of a User - Delegated Permission: To access the application APIs on behalf of a signed-in user.",
+        "description": "Select the authentication method to use to get the tokens for accessing the Azure Data Explorer (Kusto) APIs. You can choose from the following options: - Without a User - Application Permission, or On Behalf of a User - Delegated Permission.",
+        "tooltip": "Select the authentication method to use to get the tokens for accessing the Azure Data Explorer (Kusto) APIs. You can choose from the following options: - Without a User - Application Permission: To access the application APIs without a signed-in user.\n or - On Behalf of a User - Delegated Permission: To access the application APIs on behalf of a signed-in user.",
         "onchange": {
           "Without a User - Application Permission": [
             {
               "title": "Cluster URL",
               "name": "resource",
               "type": "text",
-              "description": "Enter the URL of the Azure Data Explorer (Kusto) cluster used to access the APIs.",
-              "tooltip": "Enter the URL of the Azure Data Explorer (Kusto) cluster used to access the APIs. You can find this in the Azure portal on the Overview page of your cluster. Only HTTPS URLs are supported.",
+              "description": "Specify the URL of the Azure Data Explorer (Kusto) cluster to which you connect and perform automated operations.",
+              "tooltip": "Specify the URL of the Azure Data Explorer (Kusto) cluster to which you connect and perform automated operations.",
               "placeholder": "E.g. https://mycluster.westus.kusto.windows.net",
               "required": true,
               "editable": true,
@@ -44,8 +44,8 @@
               "title": "Tenant ID",
               "name": "tenant_id",
               "type": "text",
-              "description": "Enter the Microsoft Entra tenant ID for your organization.",
-              "tooltip": "Enter the Microsoft Entra tenant ID for your organization.",
+              "description": "Specify the ID of the Microsoft Entra tenant of your organization.",
+              "tooltip": "Specify the ID of the Microsoft Entra tenant of your organization.",
               "required": true,
               "editable": true,
               "visible": true
@@ -54,8 +54,8 @@
               "title": "Client ID",
               "name": "client_id",
               "type": "text",
-              "description": "Enter the unique ID of the Microsoft Entra application registered for API access. This ID is used to create an authentication token required to access the API.",
-              "tooltip": "Enter the unique ID of the Microsoft Entra application registered for API access. This ID is used to create an authentication token required to access the API.",
+              "description": "Specify the unique ID of the Microsoft Entra application registered for API access. This ID is used to create the authentication token required to access the API.",
+              "tooltip": "Specify the unique ID of the Microsoft Entra application registered for API access. This ID is used to create the authentication token required to access the API.",
               "required": true,
               "editable": true,
               "visible": true
@@ -64,8 +64,8 @@
               "title": "Client Secret",
               "name": "client_secret",
               "type": "password",
-              "description": "Enter the client secret associated with the Microsoft Entra application. This secret is used to create an authentication token required to access the API. For information about creating a secret key, see the Register an app to access the Azure Data Explorer APIs without a user article.",
-              "tooltip": "Enter the client secret associated with the Microsoft Entra application. This secret is used to create an authentication token required to access the API.",
+              "description": "Specify the client secret of the Microsoft Entra application. The client secret is used to create the authentication token required to access the API. For information about creating a client secret, see Create a Microsoft Entra application registration in Azure Data Explorer.",
+              "tooltip": "Specify the client secret of the Microsoft Entra application. The client secret is used to create the authentication token required to access the API. For information about creating a client secret, see Create a Microsoft Entra application registration in Azure Data Explorer.",
               "required": true,
               "editable": true,
               "visible": true
@@ -76,8 +76,8 @@
               "title": "Cluster URL",
               "name": "resource",
               "type": "text",
-              "description": "Enter the URL of the Azure Data Explorer (Kusto) cluster used to access the APIs.",
-              "tooltip": "Enter the URL of the Azure Data Explorer (Kusto) cluster used to access the APIs. You can find this in the Azure portal on the Overview page of your cluster. Only HTTPS URLs are supported.",
+              "description": "Specify the URL of the Azure Data Explorer (Kusto) cluster to which you connect and perform automated operations.",
+              "tooltip": "Specify the URL of the Azure Data Explorer (Kusto) cluster to which you connect and perform automated operations.",
               "placeholder": "E.g. https://mycluster.westus.kusto.windows.net",
               "required": true,
               "editable": true,
@@ -87,8 +87,8 @@
               "title": "Tenant ID",
               "name": "tenant_id",
               "type": "text",
-              "description": "Enter the Microsoft Entra tenant ID for your organization.",
-              "tooltip": "Enter the Microsoft Entra tenant ID for your organization.",
+              "description": "Specify the ID of the Microsoft Entra tenant of your organization.",
+              "tooltip": "Specify the ID of the Microsoft Entra tenant of your organization.",
               "required": true,
               "editable": true,
               "visible": true
@@ -97,8 +97,8 @@
               "title": "Client ID",
               "name": "client_id",
               "type": "text",
-              "description": "Enter the unique ID of the Microsoft Entra application registered for API access. This ID is used to create an authentication token required to access the API.",
-              "tooltip": "Enter the unique ID of the Microsoft Entra application registered for API access. This ID is used to create an authentication token required to access the API.",
+              "description": "Specify the unique ID of the Microsoft Entra application registered for API access. This ID is used to create the authentication token required to access the API.",
+              "tooltip": "Specify the unique ID of the Microsoft Entra application registered for API access. This ID is used to create the authentication token required to access the API.",
               "required": true,
               "editable": true,
               "visible": true
@@ -107,8 +107,8 @@
               "title": "Client Secret",
               "name": "client_secret",
               "type": "password",
-              "description": "Enter the client secret associated with the Microsoft Entra application. This secret is used to create an authentication token required to access the API. For information about creating a secret key, see the Register an app to access the Azure Data Explorer APIs article.",
-              "tooltip": "Enter the client secret associated with the Microsoft Entra application. This secret is used to create an authentication token required to access the API.",
+              "description": "Specify the client secret of the Microsoft Entra application. The client secret is used to create the authentication token required to access the API. For information about creating a client secret, see Create a Microsoft Entra application registration in Azure Data Explorer.",
+              "tooltip": "Specify the client secret of the Microsoft Entra application. The client secret is used to create the authentication token required to access the API. For information about creating a client secret, see Create a Microsoft Entra application registration in Azure Data Explorer.",
               "required": true,
               "editable": true,
               "visible": true
@@ -117,8 +117,8 @@
               "title": "Authorization Code",
               "name": "code",
               "type": "password",
-              "tooltip": "Enter the authorization code obtained during the authorization process.",
-              "description": "Enter the authorization code obtained during the authorization process. For more information, see the Getting Authorization Code section.",
+              "tooltip": "Specify the authorization code that you acquired during the authorization step. For more information, see the Getting Access Tokens using the On behalf of User - Delegated Permission method section.",
+              "description": "Specify the authorization code that you acquired during the authorization step. For more information, see the Getting Access Tokens using the On behalf of User - Delegated Permission method section.",
               "required": true,
               "editable": true,
               "visible": true
@@ -127,8 +127,8 @@
               "title": "Redirect URI",
               "name": "redirect_uri",
               "type": "text",
-              "tooltip": "Enter the redirect URI configured for your application. The URI must exactly match one of the redirect URIs registered for the application in the Microsoft Entra admin center.",
-              "description": "Enter the redirect URI configured for your application. The URI must exactly match one of the redirect URIs registered for the application in the Microsoft Entra admin center.",
+              "tooltip": "Specify the redirect URI configured for your application. The URI must exactly match one of the redirect URIs registered for the application in the Microsoft Entra admin center.",
+              "description": "Specify the redirect URI configured for your application. The URI must exactly match one of the redirect URIs registered for the application in the Microsoft Entra admin center.",
               "placeholder": "E.g. https://localhost/myapp",
               "required": true,
               "editable": true,
@@ -145,8 +145,8 @@
         "type": "checkbox",
         "name": "verify_ssl",
         "value": true,
-        "description": "Specifies whether the SSL certificate for the server is to be verified. By default, this option is set as True.",
-        "tooltip": "Specifies whether the SSL certificate for the server is to be verified. By default, this option is set as True."
+        "description": "Select this option to verify the SSL certificate of the server. By default, this is set to true.",
+        "tooltip": "Select this option to verify the SSL certificate of the server. By default, this is set to true."
       }
     ]
   },
@@ -160,34 +160,34 @@
       "parameters": [
         {
           "title": "Query",
-          "description": "Specify the Kusto Query Language (KQL) query to run on the database. For example, MyTable | where Severity == 'High' | take 10",
+          "description": "Specify the Kusto Query Language (KQL) query to run on the database. For example, MyTable | where Severity == 'High' | take 10. For more information about KQL, see the KQL quick reference.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "textarea",
           "name": "query",
-          "tooltip": "Specify the KQL query to run on the database.",
+          "tooltip": "Specify the Kusto Query Language (KQL) query to run on the database. For example, MyTable | where Severity == 'High' | take 10. For more information about KQL, see the KQL quick reference.",
           "placeholder": "E.g. SecurityLogs | where Severity == 'High' | take 10"
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database on which to run the query.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database on which to run the query."
         },
         {
           "title": "Query Timeout",
-          "description": "(Optional) Specify the maximum time to wait for the query to complete, in the HH:MM:SS format. By default, this is set to 00:03:00, i.e., 3 minutes.",
+          "description": "(Optional) Specify the maximum time, in the HH:MM:SS format, to wait for the query to complete. By default, this is set to 00:03:00 (3 minutes).",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "query_timeout",
-          "tooltip": "(Optional) Maximum time to wait for the query to complete, in the HH:MM:SS format. By default, this is set to 00:03:00.",
+          "tooltip": "Specify the maximum time, in the HH:MM:SS format, to wait for the query to complete. By default, this is set to 00:03:00 (3 minutes).",
           "placeholder": "E.g. 00:03:00"
         }
       ],
@@ -196,7 +196,7 @@
     },
     {
       "title": "Get Database List",
-      "description": "Retrieves a list of all databases that are available on the Azure Data Explorer cluster based on the specified search criteria.",
+      "description": "Retrieves a list of all databases that are available on the Azure Data Explorer cluster.",
       "operation": "get_database_list",
       "annotation": "get_database_list",
       "category": "investigation",
@@ -221,20 +221,20 @@
     },
     {
       "title": "Get Table List",
-      "description": "Retrieves a list of all tables in the specified database on the Azure Data Explorer cluster based on the specified search criteria.",
+      "description": "Retrieves a list of all tables in a database on the Azure Data Explorer cluster based on the database name that you have specified.",
       "operation": "get_table_list",
       "annotation": "get_table_list",
       "category": "investigation",
       "parameters": [
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database whose tables you want to retrieve.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database whose tables you want to retrieve."
         }
       ],
       "output_schema": {
@@ -251,30 +251,30 @@
     },
     {
       "title": "Get Table Details",
-      "description": "Retrieves details, such as column names and data types, of a specific table in the specified database on the Azure Data Explorer cluster.",
+      "description": "Retrieves details, such as column names and data types, of a table in the Azure Data Explorer database based on the table name and database name that you have specified.",
       "operation": "get_table_details",
       "annotation": "get_table_details",
       "category": "investigation",
       "parameters": [
         {
           "title": "Table Name",
-          "description": "Specify the name of the table whose details you want to retrieve from the database.",
+          "description": "Specify the name of the table whose details you want to retrieve.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table whose details you want to retrieve from the database."
+          "tooltip": "Specify the name of the table whose details you want to retrieve."
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         }
       ],
       "output_schema": {
@@ -292,30 +292,30 @@
     },
     {
       "title": "Get Table Statistics",
-      "description": "Retrieves statistics of a specific table in the specified database on the Azure Data Explorer cluster, such as the total number of rows, extents, and data size, including the hot cache statistics. Note that the statistics values may be up to 15 minutes old, as they are taken from a cached summary of the table's extents.",
+      "description": "Retrieves statistics, such as the total number of rows, extents, and data size, including hot cache statistics, of a table in the Azure Data Explorer database based on the table name and database name that you have specified. The statistics can be up to 15 minutes old, because they are taken from a cached summary of the table's extents.",
       "operation": "get_table_statistics",
       "annotation": "get_table_statistics",
       "category": "investigation",
       "parameters": [
         {
           "title": "Table Name",
-          "description": "Specify the name of the table whose statistics you want to retrieve from the database.",
+          "description": "Specify the name of the table whose statistics you want to retrieve.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table whose statistics you want to retrieve from the database."
+          "tooltip": "Specify the name of the table whose statistics you want to retrieve."
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         }
       ],
       "output_schema": {
@@ -355,104 +355,104 @@
     },
     {
       "title": "Get Table Data",
-      "description": "Retrieves rows from a specified table in the database based on the specified time range, filter query, sort order, and the maximum number of records to retrieve. You can use this operation to view security logs for investigations and enrichment.",
+      "description": "Retrieves rows from a table in the Azure Data Explorer database based on the table name, time range, filter query, sort order, and other filter criteria that you have specified. For example, you can use this action to view security logs for investigations and enrichment.",
       "operation": "get_table_data",
       "annotation": "get_table_data",
       "category": "investigation",
       "parameters": [
         {
           "title": "Table Name",
-          "description": "Specify the name of the table from which you want to retrieve the data.",
+          "description": "Specify the name of the table from which you want to retrieve data.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table from which you want to retrieve the data."
+          "tooltip": "Specify the name of the table from which you want to retrieve data."
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         },
         {
           "title": "Time Column",
-          "description": "(Optional) Specify the name of the datetime column in the table based on which you want to filter the data, such as a Timestamp column. If specified, then also specify the Time From and Time To parameters.",
+          "description": "(Optional) Specify the name of the datetime column on which to filter the data, such as Timestamp. If you specify this parameter, also specify the Time From and Time To parameters.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "time_column",
-          "tooltip": "(Optional) Name of the datetime column based on which you want to filter the data. If specified, then also specify the Time From and Time To parameters."
+          "tooltip": "Specify the name of the datetime column on which to filter the data, such as Timestamp. If you specify this parameter, also specify the Time From and Time To parameters."
         },
         {
           "title": "Time From",
-          "description": "(Optional) Specify the start datetime in the YYYY-MM-DD HH:MM:SS format from which to retrieve the data. This parameter is used only if the Time Column parameter is specified.",
+          "description": "(Optional) Specify the start datetime, in the YYYY-MM-DD HH:MM:SS format, from which to retrieve data. This parameter is used only if you specify the Time Column parameter.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "time_from",
-          "tooltip": "(Optional) Start datetime in the YYYY-MM-DD HH:MM:SS format from which to retrieve the data. This parameter is used only if the Time Column parameter is specified.",
+          "tooltip": "Specify the start datetime, in the YYYY-MM-DD HH:MM:SS format, from which to retrieve data. This parameter is used only if you specify the Time Column parameter.",
           "placeholder": "E.g. 2024-01-01 00:00:00"
         },
         {
           "title": "Time To",
-          "description": "(Optional) Specify the end datetime in the YYYY-MM-DD HH:MM:SS format until which to retrieve the data. This parameter is used only if the Time Column parameter is specified.",
+          "description": "(Optional) Specify the end datetime, in the YYYY-MM-DD HH:MM:SS format until which to retrieve data. This parameter is used only if you specify the Time Column parameter.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "time_to",
-          "tooltip": "(Optional) End datetime in the YYYY-MM-DD HH:MM:SS format until which to retrieve the data. This parameter is used only if the Time Column parameter is specified.",
+          "tooltip": "Specify the end datetime, in the YYYY-MM-DD HH:MM:SS format until which to retrieve data. This parameter is used only if you specify the Time Column parameter.",
           "placeholder": "E.g. 2024-12-31 23:59:59"
         },
         {
           "title": "Filter",
-          "description": "(Optional) Specify the KQL filter query to apply to the data retrieved from the table, without the pipe symbol. For example, where Severity == 'High'",
+          "description": "(Optional) Specify the KQL filter query, without the pipe symbol, to apply to the data retrieved from the table. For example, where Severity == 'High'. For more information about KQL, see the KQL quick reference.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "filter",
-          "tooltip": "(Optional) KQL filter query to apply to the data retrieved from the table, without the pipe symbol. For example, where Severity == 'High'",
+          "tooltip": "Specify the KQL filter query, without the pipe symbol, to apply to the data retrieved from the table. For example, where Severity == 'High'. For more information about KQL, see the KQL quick reference.",
           "placeholder": "E.g. where Severity == 'High'"
         },
         {
           "title": "Order By",
-          "description": "(Optional) Specify the column and sort order, asc or desc, based on which you want to sort the data retrieved from the table. For example, Timestamp desc",
+          "description": "(Optional) Specify the column and the sort order, asc or desc, by which to sort the retrieved data. For example, Timestamp desc.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "order_by",
-          "tooltip": "(Optional) Column and sort order, asc or desc, based on which you want to sort the data retrieved from the table.",
+          "tooltip": "Specify the column and the sort order, asc or desc, by which to sort the retrieved data. For example, Timestamp desc.",
           "placeholder": "E.g. Timestamp desc"
         },
         {
           "title": "Limit",
-          "description": "(Optional) Specify the maximum number of records that this operation should retrieve from the table. If not specified, all records matching the filter criteria are retrieved.",
+          "description": "(Optional) Specify the maximum number of records that this action retrieves from the table. If you do not specify a limit, all records that match the filter criteria are retrieved.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "integer",
           "name": "limit",
-          "tooltip": "(Optional) Maximum number of records that this operation should retrieve from the table. If not specified, all records matching the filter criteria are retrieved."
+          "tooltip": "Specify the maximum number of records that this action retrieves from the table. If you do not specify a limit, all records that match the filter criteria are retrieved."
         },
         {
           "title": "Query Timeout",
-          "description": "(Optional) Specify the maximum time to wait for the query to complete, in the HH:MM:SS format. By default, this is set to 00:03:00, i.e., 3 minutes.",
+          "description": "(Optional) Specify the maximum time, in the HH:MM:SS format, to wait for the query to complete. By default, this is set to 00:03:00 (3 minutes).",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "query_timeout",
-          "tooltip": "(Optional) Maximum time to wait for the query to complete, in the HH:MM:SS format. By default, this is set to 00:03:00.",
+          "tooltip": "Specify the maximum time, in the HH:MM:SS format, to wait for the query to complete. By default, this is set to 00:03:00 (3 minutes).",
           "placeholder": "E.g. 00:03:00"
         }
       ],
@@ -463,10 +463,10 @@
     },
     {
       "title": "Ingest Inline Data",
-      "description": "Writes (ingests) records into a specified table in the database using the .ingest inline control command. Specify the data to ingest in the CSV format. You can use this operation to update data or metrics back to the database.",
+      "description": "Ingests (writes) records into a table in the Azure Data Explorer database using the .ingest inline management command, based on the table name, CSV data, and database name that you have specified. For example, you can use this action to write data or metrics back to the database.",
       "operation": "ingest_inline_data",
       "annotation": "ingest_inline_data",
-      "category": "containment",
+      "category": "miscellaneous",
       "parameters": [
         {
           "title": "Table Name",
@@ -476,28 +476,28 @@
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table into which you want to ingest the data. The table must already exist in the database."
+          "tooltip": "Specify the name of the table into which you want to ingest the data. The table must already exist in the database."
         },
         {
           "title": "CSV Data",
-          "description": "Specify the data, in the CSV format, to ingest into the table. Each line is one record with comma-separated values. The values must match the order of the columns in the table and must be compatible with the column data types. Do not include a header row; column names are not read by this command. Use a new line for each new record.",
+          "description": "Specify the data, in the CSV format, to ingest into the table. Each line is one record of comma-separated values. The values must follow the order of the columns in the table and must be compatible with the column data types. Do not include a header row, because this command does not read column names.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "textarea",
           "name": "csv_data",
-          "tooltip": "Data, in the CSV format, to ingest into the table. Each line is one record. The values must match the order of the columns in the table. Do not include a header row.",
+          "tooltip": "Specify the data, in the CSV format, to ingest into the table. Each line is one record of comma-separated values. The values must follow the order of the columns in the table and must be compatible with the column data types. Do not include a header row, because this command does not read column names.",
           "placeholder": "E.g. For a table with columns (Timestamp, Severity, Message):\n2024-01-01 00:00:00,High,Login failed\n2024-01-01 00:05:00,Low,Login successful"
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         }
       ],
       "output_schema": {
@@ -516,10 +516,10 @@
     },
     {
       "title": "Create Table",
-      "description": "Creates a new empty table in the specified database on the Azure Data Explorer cluster using the .create table control command. The table schema is specified as a comma-separated list of ColumnName:ColumnType pairs. If a table with the same name already exists in the database, this operation succeeds without changing the existing table. Requires Database User permission.",
+      "description": "Creates an empty table in the Azure Data Explorer database using the .create table management command, based on the table name, table schema, and database name that you have specified. If a table with the same name already exists in the database, this action succeeds without changing the existing table.",
       "operation": "create_table",
       "annotation": "create_table",
-      "category": "containment",
+      "category": "miscellaneous",
       "parameters": [
         {
           "title": "Table Name",
@@ -529,17 +529,17 @@
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table that you want to create in the database."
+          "tooltip": "Specify the name of the table that you want to create in the database."
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database in which you want to create the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database in which you want to create the table."
         },
         {
           "title": "Table Schema",
@@ -549,28 +549,28 @@
           "visible": true,
           "type": "textarea",
           "name": "schema",
-          "tooltip": "Schema of the table as a comma-separated list of ColumnName:ColumnType pairs. Supported data types: string, long, int, int16, real, decimal, bool, datetime, timespan, guid, dynamic. Common aliases such as integer, bigint, float, boolean, varchar, or timestamp are mapped automatically.",
+          "tooltip": "Specify the schema of the table as a comma-separated list of ColumnName:ColumnType pairs, in the order in which you want to define the columns. The supported column data types are string, long, int, int16, real, decimal, bool, datetime, timespan, guid, and dynamic. Common aliases, such as integer, bigint, float, boolean, varchar, or timestamp, are automatically mapped to the corresponding Kusto data type.",
           "placeholder": "E.g. Level:string, Timestamp:datetime, UserId:string, Message:string, ProcessId:int"
         },
         {
           "title": "Folder",
-          "description": "(Optional) Specify the name of the folder to add to the table.",
+          "description": "(Optional) Specify the name of the folder to assign to the table.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "folder",
-          "tooltip": "(Optional) Name of the folder to add to the table."
+          "tooltip": "Specify the name of the folder to assign to the table."
         },
         {
           "title": "Docstring",
-          "description": "(Optional) Specify a free-text description of the table. This string is displayed next to the table name in various UI settings.",
+          "description": "(Optional) Specify a free-text description of the table. This description is displayed next to the table name in various user interfaces.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "docstring",
-          "tooltip": "(Optional) Free-text description of the table, displayed next to the table name in various UI settings."
+          "tooltip": "Specify a free-text description of the table. This description is displayed next to the table name in various user interfaces."
         }
       ],
       "output_schema": {
@@ -589,63 +589,63 @@
     },
     {
       "title": "Update Table Data",
-      "description": "Updates existing records in a specified table in the database using the .update table control command. This operation atomically deletes the records that match the specified delete predicate and appends the records returned by the specified append query, which typically selects the same records and modifies them using KQL operators such as extend or project. Requires Table Admin permission. This operation is unrecoverable and can delete up to 5 million records in a single command. It is recommended to first run this operation with the What If parameter selected to validate the predicates before actually updating the records.",
+      "description": "Updates records in a table in the Azure Data Explorer database using the .update table management command, based on the delete predicate and append query that you have specified. This action atomically deletes the records that match the delete predicate and appends the records that the append query returns.",
       "operation": "update_table_data",
       "annotation": "update_table_data",
-      "category": "containment",
+      "category": "remediation",
       "parameters": [
         {
           "title": "Table Name",
-          "description": "Specify the name of the table in which you want to update the records.",
+          "description": "Specify the name of the table in which you want to update records.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table in which you want to update the records."
+          "tooltip": "Specify the name of the table in which you want to update records."
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         },
         {
           "title": "Delete Predicate",
-          "description": "Specify a KQL query that returns the records to delete from the table. The query must be a full tabular query starting with the table name. For example, MyTable | where Id == 3. This query identifies the records that are replaced by the records returned by the Append Query parameter.",
+          "description": "Specify a KQL query that returns the records to delete from the table. The query must be a full tabular query that starts with the table name. For example, MyTable | where Id == 3. The records that this query returns are replaced by the records that the Append Query parameter returns. For more information about KQL, see the KQL quick reference.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "textarea",
           "name": "delete_predicate",
-          "tooltip": "KQL query that returns the records to delete (replace) from the table. Must be a full tabular query starting with the table name.",
+          "tooltip": "Specify a KQL query that returns the records to delete from the table. The query must be a full tabular query that starts with the table name. For example, MyTable | where Id == 3. The records that this query returns are replaced by the records that the Append Query parameter returns. For more information about KQL, see the KQL quick reference.",
           "placeholder": "E.g. MyTable | where Id == 3"
         },
         {
           "title": "Append Query",
-          "description": "Specify a KQL query that returns the updated records to append to the table, typically the same query as the delete predicate with the updated values applied, using operators such as extend or project. The schema of the returned records must match the schema of the table. For example, MyTable | where Id == 3 | extend Status = 'Resolved'.",
+          "description": "Specify a KQL query that returns the updated records to append to the table. This is typically the delete predicate query with the updated values applied using operators such as extend or project. The schema of the returned records must match the schema of the table. For example, MyTable | where Id == 3 | extend Status = 'Resolved'. For more information about KQL, see the KQL quick reference.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "textarea",
           "name": "append_query",
-          "tooltip": "KQL query that returns the updated records to append to the table. The schema of the returned records must match the schema of the table.",
+          "tooltip": "Specify a KQL query that returns the updated records to append to the table. This is typically the delete predicate query with the updated values applied using operators such as extend or project. The schema of the returned records must match the schema of the table. For example, MyTable | where Id == 3 | extend Status = 'Resolved'. For more information about KQL, see the KQL quick reference.",
           "placeholder": "E.g. MyTable | where Id == 3 | extend Status = 'Resolved'"
         },
         {
           "title": "What If",
-          "description": "(Optional) If this option is selected, then the operation returns the number of records that would be deleted or appended in every extent, without actually modifying any records. Use this option to validate the delete predicate and append query before performing the actual update.",
+          "description": "(Optional) Select this option to return the number of records that would be deleted or appended in every extent, without modifying any records. Use this option to validate the delete predicate and append query before you update the records.",
           "required": false,
           "editable": true,
           "visible": true,
           "type": "checkbox",
           "name": "whatif",
           "value": false,
-          "tooltip": "(Optional) Preview the number of records that would be deleted or appended in every extent, without modifying any records. Use this option to validate the predicates before performing the actual update."
+          "tooltip": "Select this option to return the number of records that would be deleted or appended in every extent, without modifying any records. Use this option to validate the delete predicate and append query before you update the records."
         }
       ],
       "output_schema": {
@@ -663,41 +663,41 @@
     },
     {
       "title": "Delete Table Data",
-      "description": "Deletes records from a specified table in the database that match the specified filter conditions using the .delete table records control command. This is a soft delete: the matching records are immediately hidden from queries and are physically removed when the affected extents are rebuilt during background compaction. Requires Table Admin permission on the database.",
+      "description": "Deletes records from a table in the Azure Data Explorer database using the .delete table records management command, based on the table name, filter conditions, and database name that you have specified. This is a soft delete: the matching records are hidden from queries immediately, and are physically removed when the affected extents are rebuilt during background compaction.",
       "operation": "delete_table_data",
       "annotation": "delete_table_data",
-      "category": "containment",
+      "category": "remediation",
       "parameters": [
         {
           "title": "Table Name",
-          "description": "Specify the name of the table from which you want to delete the data.",
+          "description": "Specify the name of the table from which you want to delete data.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table from which you want to delete the data."
+          "tooltip": "Specify the name of the table from which you want to delete data."
         },
         {
           "title": "Predicate",
-          "description": "Specify the filter conditions, starting with the where clause, for the records to delete from the table. For example, where Severity == 'Low'. If the column name contains spaces or special characters, enclose it in square brackets, e.g. where ['Connector Name'] == 'Azure Data Explorer'. The specified conditions are applied on the table specified in the Table Name field.",
+          "description": "Specify the filter conditions, starting with the where clause, for the records to delete from the table specified in the Table Name parameter. For example, where Severity == 'Low'. If a column name contains spaces or special characters, enclose it in square brackets, for example, where ['Connector Name'] == 'Azure Data Explorer'. For more information about KQL, see the KQL quick reference.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "predicate",
-          "tooltip": "Filter conditions, starting with the where clause, for the records to delete from the table. For example, where Severity == 'Low'. Enclose column names containing spaces in square brackets.",
+          "tooltip": "Specify the filter conditions, starting with the where clause, for the records to delete from the table specified in the Table Name parameter. For example, where Severity == 'Low'. If a column name contains spaces or special characters, enclose it in square brackets, for example, where ['Connector Name'] == 'Azure Data Explorer'. For more information about KQL, see the KQL quick reference.",
           "placeholder": "E.g. where Severity == 'Low' or where ['Column Name'] == 'value'"
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         }
       ],
       "output_schema": {
@@ -714,10 +714,10 @@
     },
     {
       "title": "Delete Table",
-      "description": "Deletes a specified table, along with its data, from the database using the .drop table control command.",
+      "description": "Deletes a table, along with its data, from the Azure Data Explorer database using the .drop table management command, based on the table name and database name that you have specified.",
       "operation": "delete_table",
       "annotation": "delete_table",
-      "category": "containment",
+      "category": "remediation",
       "parameters": [
         {
           "title": "Table Name",
@@ -727,17 +727,17 @@
           "visible": true,
           "type": "text",
           "name": "table",
-          "tooltip": "Name of the table that you want to delete from the database."
+          "tooltip": "Specify the name of the table that you want to delete from the database."
         },
         {
           "title": "Database",
-          "description": "Specify the name of the database on which you want to run this operation.",
+          "description": "Specify the name of the database that contains the table.",
           "required": true,
           "editable": true,
           "visible": true,
           "type": "text",
           "name": "database",
-          "tooltip": "Name of the database on which you want to run this operation."
+          "tooltip": "Specify the name of the database that contains the table."
         }
       ],
       "output_schema": {
